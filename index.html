@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somadatta • Gerador de Proposta Comercial</title>
+  <meta name="description" content="Gerador de propostas comerciais da Somadatta Informática" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print">
+      <div class="brand">
+        <img src="logo_fundo_branco.png" alt="Somadatta" />
+        <div>
+          <strong>Somadatta Informática</strong>
+          <span>CNPJ 02.339.355/0001-35</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Montar proposta</h2>
+        <p></p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Dados gerais</h3>
+        </div>
+
+        <label>Número da proposta
+          <input id="proposalNumber" type="text" />
+        </label>
+
+        <div class="grid two">
+          <label>Data
+            <input id="proposalDate" type="date" />
+          </label>
+          <label>Validade (dias)
+            <input id="validityDays" type="number" min="1" value="7" />
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>Vendedor
+            <input id="sellerName" type="text" value="Rafael Wenzel" />
+          </label>
+          <label>Título interno
+            <input id="coverTitle" type="text" value="Proposta Comercial de Equipamento" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Cliente</h3>
+        </div>
+
+        <label>Empresa / Cliente
+          <input id="clientName" type="text" placeholder="Nome da empresa ou cliente" />
+        </label>
+
+        <div class="grid two">
+          <label>Contato
+            <input id="clientContact" type="text" placeholder="Responsável" />
+          </label>
+          <label>Documento
+            <input id="clientDocument" type="text" placeholder="CNPJ / CPF" />
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>Telefone
+            <input id="clientPhone" type="text" placeholder="(00) 00000-0000" />
+          </label>
+          <label>E-mail
+            <input id="clientEmail" type="email" placeholder="contato@cliente.com.br" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Itens</h3>
+          <button id="addItemBtn" class="ghost-btn" type="button">+ Item</button>
+        </div>
+        <div id="itemsList" class="items-stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Tamanho do texto • páginas de itens</h3>
+        </div>
+        <div class="text-scale-box">
+          <button id="textScaleDownBtn" class="ghost-btn" type="button">A−</button>
+          <label class="text-scale-control">Escala do texto
+            <input id="page2TextScale" type="range" min="0.85" max="1.35" step="0.05" value="1" />
+          </label>
+          <button id="textScaleUpBtn" class="ghost-btn" type="button">A+</button>
+        </div>
+        <div id="page2TextScaleValue" class="text-scale-value">100%</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Condições comerciais</h3>
+        </div>
+
+        <div class="grid two">
+          <label>Desconto
+            <input id="discountValue" type="number" min="0" step="0.01" value="0" />
+          </label>
+          <label>Tipo
+            <select id="discountType">
+              <option value="value">R$</option>
+              <option value="percent">%</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>Taxa adicional
+            <input id="extraFee" type="number" min="0" step="0.01" value="0" />
+          </label>
+          <label>Pagamento
+            <input id="paymentTerms" type="text" value="A combinar" />
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>Prazo de entrega
+            <input id="deliveryTerms" type="text" value="7 à 15 dias úteis" />
+          </label>
+          <label>E-mail comercial
+            <input id="companyEmail" type="email" value="comercial@somadatta.com.br" />
+          </label>
+        </div>
+
+        <label>Observações
+          <textarea id="notes" rows="4" placeholder="Escopo, instalação, garantias ou observações adicionais"></textarea>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Banco de dados • Apps Script</h3>
+        </div>
+
+        <label>URL do Web App
+  <input
+    id="appsScriptUrl"
+    type="url"
+    value="https://script.google.com/macros/s/AKfycbySZZAbkfJZkkp5lPb2vfRdOMYj80UeAozh7LFrBkU_Z8iJKVyWjHmHRYIE3P3QeU-u/exec"
+    placeholder="https://script.google.com/macros/s/AKfycbySZZAbkfJZkkp5lPb2vfRdOMYj80UeAozh7LFrBkU_Z8iJKVyWjHmHRYIE3P3QeU-u/exec"
+  />
+</label>
+
+        <div class="actions">
+          <button id="testCloudBtn" class="secondary-btn" type="button">Testar conexão</button>
+          <button id="syncCloudBtn" class="primary-btn" type="button">Sincronizar</button>
+        </div>
+
+        <div id="cloudStatus" class="autosave-status">Banco local ativo</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Ações</h3>
+        </div>
+        <div class="actions">
+          <button id="sampleBtn" class="primary-btn" type="button">Carregar exemplo</button>
+          <button id="newBtn" class="secondary-btn" type="button">Novo</button>
+          <button id="saveBtn" class="secondary-btn" type="button">Salvar rascunho</button>
+          <button id="printBtn" class="primary-btn" type="button">Salvar/Imprimir</button>
+          <button id="emailBtn" class="secondary-btn wide-btn" type="button">Abrir e-mail</button>
+        </div>
+        <div id="autosaveStatus" class="autosave-status">Rascunho automático ativo</div>
+        <div class="summary">
+          <span>Subtotal</span><strong id="subtotalLabel">R$ 0,00</strong>
+          <span>Total final</span><strong id="totalLabel">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Rascunhos salvos</h3>
+        </div>
+        <div id="draftsList" class="drafts"></div>
+      </div>
+    </aside>
+
+    <main id="previewWrap" class="preview-wrap">
+      <div class="preview-toolbar no-print">
+        <div>
+          <span class="badge">Modelo padrão Somadatta</span>
+          <h1>Pré-visualização da proposta</h1>
+        </div>
+        <div class="toolbar-actions">
+          <button id="togglePreviewBtn" class="secondary-btn mobile-only" type="button">Ocultar prévia</button>
+          <button id="printBtnTop" class="primary-btn" type="button">Salvar/Imprimir</button>
+        </div>
+      </div>
+
+      <div id="previewCollapsedNote" class="preview-collapsed-note no-print" hidden>
+        A prévia está recolhida para facilitar o uso no celular. Toque em “Mostrar prévia” quando quiser conferir o PDF.
+      </div>
+
+      <section id="proposalDocument" class="document" aria-label="Documento da proposta">
+        <article class="a4 cover-page page-break">
+          <img src="modelo_capa.svg" alt="Capa padrão Somadatta" class="full-page-image" />
+        </article>
+
+        <div id="middlePagesHost"></div>
+
+        <article class="a4 thanks-page">
+          <img src="modelo_final.svg" alt="Página final padrão Somadatta" class="full-page-image" />
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <template id="itemTemplate">
+    <div class="item-editor">
+      <div class="item-editor-top">
+        <strong class="item-editor-title">Item</strong>
+        <button class="remove-item" type="button" aria-label="Remover item">×</button>
+      </div>
+
+      <label class="item-field">
+        <span class="item-field-label">Descrição:</span>
+        <input class="item-description" type="text" placeholder="Descrição do item" />
+      </label>
+
+      <div class="item-grid">
+        <label class="item-field">
+          <span class="item-field-label">QTD:</span>
+          <input class="item-qty" type="number" min="1" step="1" value="1" />
+        </label>
+
+        <label class="item-field">
+          <span class="item-field-label">Custo:</span>
+          <input class="item-cost" type="number" min="0" step="0.01" value="0" />
+        </label>
+      </div>
+
+      <div class="item-grid">
+        <label class="item-field">
+          <span class="item-field-label">Margem:</span>
+          <input class="item-margin" type="text" placeholder="0,62 ou 62%" value="0,62" />
+        </label>
+
+        <label class="item-field">
+          <span class="item-field-label">Venda:</span>
+          <input class="item-sale" type="text" value="R$ 0,00" readonly />
+        </label>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
